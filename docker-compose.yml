@@ -1,0 +1,36 @@
+version: '3.9'
+
+services:
+  livekit:
+    image: livekit/livekit-server:latest
+    command: --dev --config /etc/livekit.yaml
+    ports:
+      - "7880:7880"
+      - "7881:7881"
+      - "50000-50050:50000-50050/udp"
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml
+    environment:
+      - "LIVEKIT_KEYS=devkey: secretsecret"
+    networks:
+      - livestream-net
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: livestream_db
+    ports:
+      - "5433:5432"
+    networks:
+      - livestream-net
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+networks:
+  livestream-net:
+    driver: bridge
+
+volumes:
+  pgdata:

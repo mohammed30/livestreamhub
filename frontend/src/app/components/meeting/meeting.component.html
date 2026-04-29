@@ -1,0 +1,50 @@
+<div class="meeting-container">
+  <div class="header">
+    <h1>LiveStream Hub</h1>
+    <div class="controls" *ngIf="connected">
+      <button (click)="toggleMic()" [class.off]="!micEnabled">
+        <span class="icon">{{ micEnabled ? '🎙️' : '🔇' }}</span>
+      </button>
+      <button (click)="toggleCamera()" [class.off]="!camEnabled">
+        <span class="icon">{{ camEnabled ? '📹' : '🚫' }}</span>
+      </button>
+      <button (click)="leave()" class="leave-btn">Leave</button>
+    </div>
+  </div>
+
+  <div class="join-screen" *ngIf="!connected">
+    <div class="join-card">
+      <h2>Join a Session</h2>
+      <input [(ngModel)]="roomName" placeholder="Room Name" />
+      <input [(ngModel)]="userName" placeholder="Your Name" />
+      <button (click)="join()" [disabled]="!roomName || !userName || isJoining">
+        {{ isJoining ? 'Joining...' : 'Join Room' }}
+      </button>
+    </div>
+
+    <div class="active-rooms-panel" *ngIf="activeRooms.length > 0">
+      <h3>Active Rooms</h3>
+      <div class="rooms-list">
+        <div *ngFor="let room of activeRooms" class="room-item" (click)="selectRoom(room.name)">
+          <div class="room-header">
+            <span class="room-title">{{ room.name }}</span>
+            <span class="count">{{ room.participantCount }} online</span>
+          </div>
+          <div class="participants-preview">
+            <span *ngFor="let p of room.participants" class="p-badge">{{ p }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="video-grid" *ngIf="connected">
+    <div class="empty-state" *ngIf="(participants$ | async)?.length === 0">
+      <p>Connecting to participants...</p>
+    </div>
+    <app-participant-tile 
+      *ngFor="let p of (participants$ | async); trackBy: trackByIdentity" 
+      [participant]="p">
+    </app-participant-tile>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+# Java
+target/
+*.class
+*.jar
+*.war
+*.ear
+.mvn/wrapper/
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Node
+node_modules/
+dist/
+.npm/
+npm-debug.log*
+
+# Angular
+.angular/
+src/assets/temp/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# LiveKit / Docker
+docker/data/
+.env

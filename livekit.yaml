@@ -1,0 +1,9 @@
+port: 7880
+rtc:
+  port_range_start: 50000
+  port_range_end: 50050
+  node_ip: 192.168.1.105
+keys:
+  devkey: secretsecret
+logging:
+  level: info
